@@ -21,37 +21,32 @@ This project is a didactic chess game developed in C++17 using the SFML graphics
 
 ### Prerequisites
 
-- C++17 compatible compiler (MSVC, GCC, or Clang)
-- CMake ≥ 3.10
-- Internet connection (SFML is downloaded automatically)
+- C++17 compiler (Visual Studio 2022 or later on Windows, GCC or Clang)
+- CMake ≥ 3.14
+- Git (CMake uses it to download SFML)
+- Internet connection
+- Linux only: the [SFML dependencies](https://www.sfml-dev.org/tutorials/2.6/compile-with-cmake.php) (X11, Xrandr, Xcursor, udev, OpenGL, FreeType development packages)
 
-### Windows
+### Build
 
-```powershell
-# Configure the project
-mkdir build
-cd build
-cmake ..
-
-# Build in Release mode
-cmake --build . --config Release
-
-# Run the game
-.\Release\chess.exe
-```
-
-### Linux / macOS
+From the project folder:
 
 ```bash
-# Configure and build
 mkdir build
 cd build
 cmake ..
-make
+cmake --build . --config Release
+```
 
-# Run the game
+### Run
+
+From the `build` folder (the game loads `assets/` from the current directory):
+
+```bash
 ./chess
 ```
+
+On Windows: `.\chess.exe`.
 
 **Note:** CMake automatically handles SFML download, DLL copying (Windows), and asset deployment.
 
